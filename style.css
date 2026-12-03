@@ -1,0 +1,156 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --main: #db6b91;
+  --main-dark: #b94d75;
+  --bg: #fff5f8;
+  --text: #382b38;
+  --muted: #8b7887;
+  --line: #f1dce5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #fff5f8, #f5edff);
+  font-family: "Cairo", sans-serif;
+  color: var(--text);
+}
+
+h1 {
+  font-weight: 800;
+  color: var(--main-dark);
+  text-align: center;
+  padding-bottom: 15px;
+  margin-bottom: 25px !important;
+  border-bottom: 3px solid #f0b5cb;
+}
+
+.card {
+  border: none;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 8px 25px rgba(185, 77, 117, 0.09);
+  padding: 10px;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card h2 {
+  font-weight: 700;
+  color: var(--main-dark);
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.form-control {
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: #fffafd;
+}
+
+.form-control:focus {
+  border-color: var(--main);
+  box-shadow: 0 0 0 4px rgba(219, 107, 145, 0.12);
+}
+
+#addBtn {
+  background: linear-gradient(135deg, #e783a5, #c95d88);
+  border: none;
+  border-radius: 12px;
+  padding: 11px 25px;
+  font-weight: 700;
+  color: white;
+  transition: 0.3s;
+}
+
+#addBtn:hover {
+  background: var(--main-dark);
+  transform: scale(1.03);
+}
+
+#mercyBtn {
+  border: 2px solid #d77b9c;
+  color: var(--main-dark);
+  background: #fff;
+  border-radius: 12px;
+  padding: 11px 25px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+#mercyBtn:hover {
+  background: #d77b9c;
+  color: white;
+}
+
+#errorBox {
+  border: none;
+  border-right: 5px solid #e05265;
+  border-radius: 12px;
+  background: #fff0f0;
+  color: #bd354c;
+  font-weight: 600;
+}
+
+#studentsBox {
+  counter-reset: student;
+}
+
+.student-item {
+  counter-increment: student;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 5px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.student-item::before {
+  content: counter(student);
+  min-width: 35px;
+  height: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #fce4ed;
+  color: var(--main-dark);
+  font-weight: 800;
+}
+
+.student-item:last-child {
+  border-bottom: none;
+}
+
+.report-name {
+  display: inline-block;
+  background: #fce4ed;
+  color: var(--main-dark);
+  border-radius: 10px;
+  padding: 5px 12px;
+  margin: 4px;
+  font-weight: 700;
+}
+
+@media (max-width: 576px) {
+  .card {
+    border-radius: 16px;
+  }
+
+  #addBtn,
+  #mercyBtn {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+}
